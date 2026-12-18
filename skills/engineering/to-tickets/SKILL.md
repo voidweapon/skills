@@ -16,7 +16,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
 
-If the referenced issue has `.review-git/issues/#<issue>/plan/state.json` from the DSH review bridge, treat its Gate A result as a precondition: continue only when `status` is `closed` and `verdict` is `PASS`. If that state is missing, no DSH gate was set; continue normally. If the review is still running, stop and tell the user to wait for it; if it has blocking findings, resolve them before splitting.
+If the referenced issue has `.review-git/issues/#<issue>/plan/state.json` from the DSH review bridge, treat its Gate A result as a precondition: continue only when `status` is `closed` and `verdict` is `PASS`. When it passes, confirm the issue body is the approved plan by comparing it with `.review-git/issues/#<issue>/plan/plan.md` (a trailing newline difference is fine). If the body differs, stop and tell the user to sync it with `gh issue edit <issue> --body-file .review-git/issues/#<issue>/plan/plan.md` before splitting. If that state is missing, no DSH gate was set; continue normally. If the review is still running, stop and tell the user to wait for it; if it has blocking findings, resolve them before splitting.
 
 ### 2. Explore the codebase (optional)
 

@@ -22,6 +22,7 @@ Check with the user that these seams match their expectations.
    - If both exist, immediately call the Skill tool with "send-review" to send the just-published issue for Gate A review. Follow its Gate A issue-body path: send that **issue body exactly as-is** as the plan. Do not rewrite the spec during this step and do not ask the user again.
    - Report the issue number, that the Gate A review was requested, and the state path `.review-git/issues/#<issue-number>/plan/state.json`.
    - Do not continue to `/to-tickets` until that state is `closed` with `verdict: PASS`. If it has blocking findings, resolve them in the spec issue and send the revised issue body for another Gate A round. `stop-recommended` and `limit-reached` need the user's decision.
+   - Once the state reaches `closed` with `verdict: PASS`, the approved `.review-git/issues/#<issue-number>/plan/plan.md` must be synced back to the issue body with `gh issue edit <issue-number> --body-file .review-git/issues/#<issue-number>/plan/plan.md` before `/to-tickets`. Do not proceed while the issue body differs from the approved plan.
    - If the bridge or the `send-review` skill is unavailable, skip this step and say that no DSH review was requested.
 
 <spec-template>

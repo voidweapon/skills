@@ -37,7 +37,7 @@ Other skills use those agreed seams later. [tdd](https://aihero.dev/skills-tdd) 
 
 When the repository has a `.review-git/` review bridge and the `send-review` skill is available, `to-spec` sends the published spec issue for Gate A review straight after publication. The gate is optional: without that local bridge, `to-spec` stops after publishing as before.
 
-A spec does not move on to [to-tickets](https://aihero.dev/skills-to-tickets) until its review state is `closed` with `verdict: PASS`. Blocking findings go back into the spec issue and get another review round.
+A spec does not move on to [to-tickets](https://aihero.dev/skills-to-tickets) until its review state is `closed` with `verdict: PASS`. Blocking findings go back into the spec issue and get another review round. On PASS, the approved plan is written back to the issue body, so the issue and the reviewed plan are the same text.
 
 ## Common questions
 

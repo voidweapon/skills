@@ -31,7 +31,7 @@ The route most work travels. You have an idea and want it built.
 
    When the work goes up as a pull request, **`/pr`** shapes the body: the smallest visual that shows the change, before/after evidence that it works, and a one-way or two-way door call. It's model-invoked, so the agent reaches for it whenever it writes a PR.
 
-   When the repository has a DSH review bridge, **`send-review`** sends a plan, issue body, or implementation to the independent DSH reviewer through `.review-git`. **`/to-spec`** sends a new spec to Gate A automatically, **`/to-tickets`** requires that spec's Gate A to pass and sends each new ticket, and an implementation goes to Gate B before completion.
+   When the repository has a DSH review bridge, **`send-review`** sends a plan, issue body, or implementation to the independent DSH reviewer through `.review-git`. **`/to-spec`** sends a new spec to Gate A automatically, its approved plan is then written back to the issue body, **`/to-tickets`** requires that review to pass and sends each new ticket, and an implementation goes to Gate B before completion.
 
 4. **`/retro`** closes the loop. After a build, and especially one that went sideways, it looks back over the session and suggests changes to the agent's **environment**, not the code: navigation pointers, automated checks, the coding standards `/code-review` enforces, steering files, tooling. Mechanical mistakes become deterministic checks; judgement calls become coding standards. The next build then starts from a better environment.
 

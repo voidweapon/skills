@@ -55,7 +55,7 @@ Where even the batches can't stay green alone, they share an integration branch 
 
 ## Optional DSH review gate
 
-When a source issue has a `.review-git/` Gate A state, `to-tickets` refuses to split it until that review is `closed` with `verdict: PASS`. After publishing the approved tickets, it sends every new ticket issue for Gate A review when the repository has the `.review-git/` bridge and the `send-review` skill is available.
+When a source issue has a `.review-git/` Gate A state, `to-tickets` refuses to split it until that review is `closed` with `verdict: PASS` and the issue body matches the approved plan. After publishing the approved tickets, it sends every new ticket issue for Gate A review when the repository has the `.review-git/` bridge and the `send-review` skill is available.
 
 The gate is optional: a repo without that local bridge follows the normal publication flow. Blocking review findings go back into the ticket issue and get another review round before implementation starts.
 
