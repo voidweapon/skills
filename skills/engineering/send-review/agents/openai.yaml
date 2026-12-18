@@ -1,0 +1,3 @@
+interface:
+  display_name: "Send Review"
+  short_description: "Send a plan or implementation to DSH review"

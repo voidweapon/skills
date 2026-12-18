@@ -1,0 +1,3 @@
+interface:
+  display_name: "Spend Guard"
+  short_description: "Track Copilot credits and enforce a task budget"
