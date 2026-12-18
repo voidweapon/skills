@@ -18,6 +18,12 @@ Check with the user that these seams match their expectations.
 
 3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
+4. **External review gate (DSH).** After the spec issue is published, check whether this repo has the DSH review bridge: a `.review-git/` directory at the repo root and an available `send-review` skill.
+   - If both exist, immediately call the Skill tool with "send-review" to send the just-published issue for Gate A review. Follow its Gate A issue-body path: send that **issue body exactly as-is** as the plan. Do not rewrite the spec during this step and do not ask the user again.
+   - Report the issue number, that the Gate A review was requested, and the state path `.review-git/issues/#<issue-number>/plan/state.json`.
+   - Do not continue to `/to-tickets` until that state is `closed` with `verdict: PASS`. If it has blocking findings, resolve them in the spec issue and send the revised issue body for another Gate A round. `stop-recommended` and `limit-reached` need the user's decision.
+   - If the bridge or the `send-review` skill is unavailable, skip this step and say that no DSH review was requested.
+
 <spec-template>
 
 ## Problem Statement

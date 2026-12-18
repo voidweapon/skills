@@ -16,6 +16,8 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
 
+If the referenced issue has `.review-git/issues/#<issue>/plan/state.json` from the DSH review bridge, treat its Gate A result as a precondition: continue only when `status` is `closed` and `verdict` is `PASS`. If that state is missing, no DSH gate was set; continue normally. If the review is still running, stop and tell the user to wait for it; if it has blocking findings, resolve them before splitting.
+
 ### 2. Explore the codebase (optional)
 
 If you have not already explored the codebase, do so to understand the current state of the code. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect ADRs in the area you're touching.
@@ -65,6 +67,14 @@ Publish the approved tickets. **How** depends on the tracker `/setup-matt-pocock
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
 Do NOT close or modify any parent issue.
+
+### 6. External review gate for new tickets (DSH)
+
+After publishing the approved tickets, if this repo has both `.review-git/` and an available `send-review` skill, send each **newly created ticket issue** to Gate A review:
+
+- For each new issue number, call the Skill tool with "send-review" using that ticket's published issue body exactly as-is as the Gate A plan. Do this for every ticket published in this run.
+- Report all new ticket numbers, their state paths `.review-git/issues/#<issue-number>/plan/state.json`, and that the Gate A review was requested. Do not begin implementation; a ticket's implementation starts only after its review state is `closed` with `verdict: PASS`.
+- If the bridge or the `send-review` skill is unavailable, skip this step and say that no DSH review was requested. If the review reports blocking findings, revise the ticket issue and send the revised body for another Gate A round. `stop-recommended` and `limit-reached` need the user's decision.
 
 <local-ticket-template>
 

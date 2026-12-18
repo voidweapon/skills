@@ -53,6 +53,12 @@ One shape breaks the tracer-bullet rule. A **wide refactor** is a single mechani
 
 Where even the batches can't stay green alone, they share an integration branch and all block a final integrate-and-verify ticket. CI only has to be green at that ticket.
 
+## Optional DSH review gate
+
+When a source issue has a `.review-git/` Gate A state, `to-tickets` refuses to split it until that review is `closed` with `verdict: PASS`. After publishing the approved tickets, it sends every new ticket issue for Gate A review when the repository has the `.review-git/` bridge and the `send-review` skill is available.
+
+The gate is optional: a repo without that local bridge follows the normal publication flow. Blocking review findings go back into the ticket issue and get another review round before implementation starts.
+
 ## Common questions
 
 **It produced twelve tickets for a three-line change.**

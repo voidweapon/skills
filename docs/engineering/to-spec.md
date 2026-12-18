@@ -33,6 +33,12 @@ Before it writes anything, `to-spec` sketches the **seams** where the feature wi
 
 Other skills use those agreed seams later. [tdd](https://aihero.dev/skills-tdd) works only at seams you agreed in advance. [code-review](https://aihero.dev/skills-code-review) reviews the diff against the spec, so a seam nobody agreed to shows up as a review finding. Both connections go through this document. That is why you should take the seam conversation seriously here, and not leave it for implementation.
 
+## Optional DSH review gate
+
+When the repository has a `.review-git/` review bridge and the `send-review` skill is available, `to-spec` sends the published spec issue for Gate A review straight after publication. The gate is optional: without that local bridge, `to-spec` stops after publishing as before.
+
+A spec does not move on to [to-tickets](https://aihero.dev/skills-to-tickets) until its review state is `closed` with `verdict: PASS`. Blocking findings go back into the spec issue and get another review round.
+
 ## Common questions
 
 **Where did `/to-prd` go?**
